@@ -26,3 +26,4 @@
 * Packagist 連携: [docs/build_and_release.md](docs/build_and_release.md)、[`release.yml`](.github/workflows/release.yml) (auto-update + 任意 API)。
 * i18n: `.pot` は [`scripts/i18n/write-pot.php`](scripts/i18n/write-pot.php) で `MessageTranslator::translate()` から生成 (`wp i18n make-pot` は未対応)。
 * `.gitattributes` の `export-ignore` と `composer archive` 除外を整合 (配布 ZIP に `languages/*.mo` を含める)。
+* `phpunit/phpunit` を `^12` に固定し、`composer.lock` を GitHub Actions (PHP 8.3) と整合。

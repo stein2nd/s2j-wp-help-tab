@@ -37,7 +37,7 @@
     },
     "require-dev": {
         "php-stubs/wordpress-stubs": "^6.8",
-        "phpunit/phpunit": "^13.1",
+        "phpunit/phpunit": "^12.0",
         "phpstan/phpstan": "^2.1",
         "squizlabs/php_codesniffer": "^4.0",
         "wp-coding-standards/wpcs": "dev-phpcs-4",
