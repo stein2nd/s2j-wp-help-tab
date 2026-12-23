@@ -1,6 +1,6 @@
 {
     "name": "s2j-wp-help-tab",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": "WordPress contextual help tab renderer for Markdown documents.",
     "license": "GPL-3.0-or-later",
     "author": "Koutarou ISHIKAWA <stein2nd@gmail.com>",

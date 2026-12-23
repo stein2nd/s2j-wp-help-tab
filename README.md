@@ -13,7 +13,7 @@
 composer require s2j/wp-help-tab
 ```
 
-Packagist: [packagist.org/packages/s2j/wp-help-tab](https://packagist.org/packages/s2j/wp-help-tab) (`composer require s2j/wp-help-tab:^0.0.1`)。ローカル試し込みは [examples/inquiry-destination/README.md](./examples/inquiry-destination/README.md) のパス リポジトリも可。手順は [docs/build_and_release.md](./docs/build_and_release.md)。
+Packagist: [packagist.org/packages/s2j/wp-help-tab](https://packagist.org/packages/s2j/wp-help-tab) (`composer require s2j/wp-help-tab:^0.0.2`)。ローカル試し込みは [examples/inquiry-destination/README.md](./examples/inquiry-destination/README.md) のパス リポジトリも可。手順は [docs/build_and_release.md](./docs/build_and_release.md)。
 
 ## 使い方 (推奨配線)
 

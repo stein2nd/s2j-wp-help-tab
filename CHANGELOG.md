@@ -2,6 +2,16 @@
 
 ## unreleased
 
+## 0.0.2 - 2026-12-23
+
+### Fixed
+
+* `phpunit/phpunit` を `^12` に下げ、`composer.lock` を GitHub Actions (PHP v8.3) で `composer install` できるよう整合。
+
+### Changed
+
+* Packagist の安定版イミュータビリティにより `v0.0.1` タグ付け直しは取り込まれないため、Composer 向け正本を **`0.0.2`** とする (`0.0.1` は re-tag blocked の可能性あり)。
+
 ## 0.0.1 - 2026-12-23
 
 ### Added
@@ -26,4 +36,3 @@
 * Packagist 連携: [docs/build_and_release.md](docs/build_and_release.md)、[`release.yml`](.github/workflows/release.yml) (auto-update + 任意 API)。
 * i18n: `.pot` は [`scripts/i18n/write-pot.php`](scripts/i18n/write-pot.php) で `MessageTranslator::translate()` から生成 (`wp i18n make-pot` は未対応)。
 * `.gitattributes` の `export-ignore` と `composer archive` 除外を整合 (配布 ZIP に `languages/*.mo` を含める)。
-* `phpunit/phpunit` を `^12` に固定し、`composer.lock` を GitHub Actions (PHP 8.3) と整合。

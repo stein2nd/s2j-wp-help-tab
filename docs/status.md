@@ -104,7 +104,7 @@
 * [x] CI: [`.github/workflows/release.yml`](../.github/workflows/release.yml) — タグ `v*.*.*` で品質ゲート + 任意 Packagist API
 * [x] Packagist 初回登録 ([`s2j/wp-help-tab`](https://packagist.org/packages/s2j/wp-help-tab)): **This package is auto updated.**、`dev-main` 同期済み
 * [ ] (任意) `PACKAGIST_USERNAME` / `PACKAGIST_TOKEN` を GitHub Secrets に設定
-* [x] 初回 SemVer タグ `v0.0.1` push と GitHub Release (Packagist タグ同期は push 後に確認)
+* [x] SemVer タグ `v0.0.2` push と GitHub Release（Packagist 正本。`v0.0.1` は re-tag blocked 時は `^0.0.2` を推奨）
 * [ ] ホスト代表プラグインが安定版を `require` できること (任意)
 
 ## 補足 `{@status:s-h013}`
