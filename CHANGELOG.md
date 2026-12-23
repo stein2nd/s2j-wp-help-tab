@@ -2,9 +2,12 @@
 
 ## unreleased
 
+## 0.0.1 - 2026-12-23
+
 ### Added
 
 * `HelpTabRegistrar` と `ContentKind` (`MarkdownString` / `MarkdownFile` / `PlainFile`)。
+* Packagist [`s2j/wp-help-tab`](https://packagist.org/packages/s2j/wp-help-tab) を初回登録し、GitHub 連携の **auto-update** を有効化。
 * `MessageTranslator` (エラー文言の `__( ..., 's2j-wp-help-tab' )`)。
 * `HelpTabContentBuilder` (Parsedown + `wp_kses_post`)、任意の `prependPluginHeaderToFirstTab`。
 * `TextDomain::loadFromDirectory()` と `languages/` (`s2j-wp-help-tab.pot` / `ja.po` / `ja.mo`)。
@@ -17,6 +20,8 @@
 
 ### Changed
 
+* README: Packagist 経由の `composer require` を正とするインストール注記。
+* [`docs/status.md`](docs/status.md): Packagist 公開チェックリスト (初回登録、auto-update) を更新。
 * サービス仕様のフック表記 (`load-{hook_suffix}`) と配線サンプルコードの誤記を修正。
 * Packagist 連携: [docs/build_and_release.md](docs/build_and_release.md)、[`release.yml`](.github/workflows/release.yml) (auto-update + 任意 API)。
 * i18n: `.pot` は [`scripts/i18n/write-pot.php`](scripts/i18n/write-pot.php) で `MessageTranslator::translate()` から生成 (`wp i18n make-pot` は未対応)。

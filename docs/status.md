@@ -24,7 +24,7 @@
 | WordPress 登録 (`register` / `add_help_tab`) | 実装済み | 67 | [§ WordPress 登録](#status-registrar) (2/3) |
 | PHPUnit / PHPStan / PHPCS / dist | 実装済み | 100 | [§ 品質ゲート](#status-quality) (8/8) |
 | ホスト試し込み | 実装中 | 67 | [§ ホスト試し込み](#status-host) (2/3) |
-| Packagist 公開 | 未 | 20 | [§ Packagist](#status-packagist) (1/5) |
+| Packagist 公開 | 実装中 | 60 | [§ Packagist](#status-packagist) (3/5) |
 
 ## 100% 完了条件チェックリスト `{@status:s100}`
 
@@ -102,9 +102,9 @@
 正本: [build_and_release.md](./build_and_release.md)
 
 * [x] CI: [`.github/workflows/release.yml`](../.github/workflows/release.yml) — タグ `v*.*.*` で品質ゲート + 任意 Packagist API
-* [ ] Packagist 初回登録 (`s2j/wp-help-tab`) と **This package is auto-updated.**
+* [x] Packagist 初回登録 ([`s2j/wp-help-tab`](https://packagist.org/packages/s2j/wp-help-tab)): **This package is auto updated.**、`dev-main` 同期済み
 * [ ] (任意) `PACKAGIST_USERNAME` / `PACKAGIST_TOKEN` を GitHub Secrets に設定
-* [ ] 初回 SemVer タグ push と Packagist 上でのタグ確認
+* [x] 初回 SemVer タグ `v0.0.1` push と GitHub Release (Packagist タグ同期は push 後に確認)
 * [ ] ホスト代表プラグインが安定版を `require` できること (任意)
 
 ## 補足 `{@status:s-h013}`
