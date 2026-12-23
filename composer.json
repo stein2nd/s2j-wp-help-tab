@@ -1,0 +1,108 @@
+{
+    "name": "s2j/wp-help-tab",
+    "description": "WordPress contextual help tab renderer for Markdown and plain-text documents.",
+    "type": "library",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Koutarou ISHIKAWA",
+            "email": "stein2nd@gmail.com"
+        }
+    ],
+    "homepage": "https://github.com/stein2nd/s2j-wp-help-tab",
+    "keywords": [
+        "wordpress",
+        "help-tab",
+        "markdown",
+        "composer",
+        "s2j"
+    ],
+    "support": {
+        "issues": "https://github.com/stein2nd/s2j-wp-help-tab/issues",
+        "source": "https://github.com/stein2nd/s2j-wp-help-tab"
+    },
+    "autoload": {
+        "psr-4": {
+            "S2J\\WPHelpTab\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "S2J\\WPHelpTab\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": ">=8.3",
+        "erusev/parsedown": "^1.7"
+    },
+    "require-dev": {
+        "php-stubs/wordpress-stubs": "^6.8",
+        "phpunit/phpunit": "^13.1",
+        "phpstan/phpstan": "^2.1",
+        "squizlabs/php_codesniffer": "^4.0",
+        "wp-coding-standards/wpcs": "dev-phpcs-4",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "archive": {
+        "name": "wp-help-tab",
+        "exclude": [
+            "/node_modules",
+            "/vendor",
+            "/wordpress",
+            "/tests",
+            "/docs",
+            "/docs_mod",
+            "/docs_old",
+            "/.github",
+            "/.vscode",
+            "/.cursor",
+            "/packages",
+            "/scripts",
+            "/schema",
+            "/tools",
+            "/examples",
+            "/artifacts",
+            "/dist",
+            "/tmp",
+            "/.sandbox",
+            ".phpunit.cache",
+            ".phpunit.result.cache",
+            "phpunit.xml",
+            "phpcs.xml.dist",
+            "phpstan.neon",
+            "package.json",
+            "package-lock.json",
+            ".textlintrc.json",
+            "composer.lock",
+            ".DS_Store",
+            ".gitignore"
+        ]
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit",
+        "phpstan": "@php vendor/bin/phpstan analyse --memory-limit=512M",
+        "phpcs": "@php vendor/bin/phpcs",
+        "phpcbf": "@php vendor/bin/phpcbf",
+        "lint:php": [
+            "@phpstan",
+            "@phpcs"
+        ],
+        "validate-composer": "composer validate --strict",
+        "verify-dist": "bash scripts/verify-composer-dist.sh",
+        "i18n:pot": "bash scripts/i18n/make-pot.sh",
+        "i18n:check": "bash scripts/i18n/check-pot.sh",
+        "i18n:lint": [
+            "@php scripts/i18n/lint-src.php",
+            "@php vendor/bin/phpcs -p --standard=phpcs.i18n.xml.dist"
+        ],
+        "lint:i18n": [
+            "@i18n:lint",
+            "@i18n:check"
+        ]
+    }
+}

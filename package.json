@@ -1,0 +1,44 @@
+{
+    "name": "s2j-wp-help-tab",
+    "version": "0.0.1",
+    "description": "WordPress contextual help tab renderer for Markdown documents.",
+    "license": "GPL-3.0-or-later",
+    "author": "Koutarou ISHIKAWA <stein2nd@gmail.com>",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/stein2nd/s2j-wp-help-tab.git"
+    },
+    "homepage": "https://github.com/stein2nd/s2j-wp-help-tab#readme",
+    "bugs": {
+        "url": "https://github.com/stein2nd/s2j-wp-help-tab/issues"
+    },
+    "keywords": [],
+    "workspaces": [],
+    "directories": {},
+    "files": [],
+    "main": "",
+    "scripts": {
+        "lint:docs": "s2j-docs-linter ./README.md ./CHANGELOG.md ./docs/**/*.md ./docs_mod/**/*.md",
+        "docs:heading-tags": "python3 scripts/apply-heading-tags.py",
+        "version:check:lock": "node ./scripts/sync-package-lock-version.mjs --check",
+        "version:sync:lock": "node ./scripts/sync-package-lock-version.mjs",
+        "i18n:pot": "composer i18n:pot",
+        "i18n:check": "composer i18n:check",
+        "lint:i18n": "composer lint:i18n",
+        "lint:php": "composer lint:php",
+        "phpstan": "composer phpstan",
+        "phpcs": "composer phpcs",
+        "test": "composer test",
+        "validate:composer": "composer validate-composer",
+        "verify:dist": "composer verify-dist",
+        "quality": "bash scripts/verify/all.sh",
+        "pretest:lint:php": "composer install --no-interaction --prefer-dist"
+    },
+    "devDependencies": {
+        "@s2j/docs-linter": "^1.0.41"
+    },
+    "allowScripts": {
+        "@s2j/docs-linter": true,
+        "esbuild": true
+    }
+}
