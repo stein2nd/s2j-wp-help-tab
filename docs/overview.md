@@ -9,7 +9,7 @@
 | 層 | 例 | 置き場 |
 | --- | --- | --- |
 | 生成 | 下記「生成パイプライン」4段 | ホストプラグインの CI / ビルド |
-| ホスト設定 | パス、短文 Markdown、タブタイトル (i18n) | ホストの Help 定数 (`My_Plugin_Help::ABOUT_MARKDOWN` 等。[service_spec](./service_spec.md) 参照) |
+| ホスト設定 | パス、短文 Markdown、タブタイトル (i18n) | ホストの Help 定数 (`HelpTabs` 等。[service_spec](./service_spec.md)、翻訳指針 [localization_spec](./localization_spec.md)) |
 | 配線 | 設定画面の `register()` から `HelpTabs::registerForMenuSlug(MENU_SLUG)` 等 (内部で `load-{hook_suffix}` → `HelpTabRegistrar`) | 設定画面クラス + `My_Plugin_Help_Tabs` (または `HelpTabs`) |
 | 表示 | MD → HTML、タブ登録 | **本ライブラリ** |
 

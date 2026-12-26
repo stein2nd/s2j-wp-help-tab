@@ -17,7 +17,7 @@ Composer パッケージとしての **配布とバージョン** の正本で�
 ## CHANGELOG `{@build_and_release:s-changelog}`
 
 * 呼び出し側に見える変更を [CHANGELOG.md](../CHANGELOG.md) の **unreleased** に書く。
-* リリース時にバージョン節へ移し、日付を付ける。
+* リリース時にバージョン節に移し、日付を付ける。
 
 ## export-ignore `{@build_and_release:s-export-ignore}`
 
@@ -30,11 +30,9 @@ Composer パッケージとしての **配布とバージョン** の正本で�
 
 1. [packagist.org](https://packagist.org/) にログインする (GitHub 連携推奨)。
 2. **Profile → Show API Token** で API トークンを控える (任意 CI 用)。
-3. **Submit** から Repository URL を登録する。  
-   `https://github.com/stein2nd/s2j-wp-help-tab`
+3. **Submit** から Repository URL `https://github.com/stein2nd/s2j-wp-help-tab` を登録する。
 4. パッケージ名が **`s2j/wp-help-tab`** と一致することを確認する (`composer.json` の `name` と同じ)。
-5. パッケージページで **This package is auto-updated.** と表示されることを確認する。  
-   表示されると、GitHub への **push / タグ push** で Packagist が自動同期する (推奨の主経路)。
+5. パッケージページで **This package is auto-updated.** と表示されることを確認する。表示されると、GitHub への **push / タグ push** で Packagist が自動同期する (推奨の主経路)。
 6. (任意・二重化) GitHub リポジトリ **Settings → Secrets and variables → Actions** に次を設定する ([`release.yml`](../.github/workflows/release.yml) の `packagist-update` ジョブ):
 
    | Secret | 内容 |

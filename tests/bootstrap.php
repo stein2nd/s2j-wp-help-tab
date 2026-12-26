@@ -9,3 +9,5 @@ if (! is_file($autoload)) {
 }
 
 require $autoload;
+
+require __DIR__ . '/phpunit-wp-stubs.php';

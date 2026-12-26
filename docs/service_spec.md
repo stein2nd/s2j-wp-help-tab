@@ -104,13 +104,20 @@ final class My_Plugin_Help_Tabs
 }
 ```
 
+## ローカライズ・翻訳指針 (ホスト) `{@service_spec:s-h011}`
+
+タブラベル (`tab()` の `$title`) と各タブ本文 (About 短文 / `LICENSE` / 生成 `ACKNOWLEDGEMENTS.md`) をどこまで翻訳するかの正本は [localization_spec.md](./localization_spec.md) です。要点のみ:
+
+* **タブラベル**: ホスト text domain の `__()` で翻訳推奨 (About は英語のままでも可。License / Acknowledgements → 例: ライセンス / 謝辞)。
+* **License / Acknowledgements 本文**: 英文・生成物のまま。謝辞の「読み方」は **About 本文に前置き** として載せ、生成ファイルは変更しない。
+
 ## WordPress 連携 `{@service_spec:s-wordpress}`
 
 * 登録タイミング: 対象画面の `load-{hook_suffix}` ([specs.md](./specs.md) の例: `settings_page_my-plugin` → `load-settings_page_my-plugin`、本リポジトリの試し込みは `load-settings_page_s2j-inquiry-destination`)。
 * 権限 (`capability`): ヘルプタブは当該の管理画面に到達できるユーザーに表示される (画面自体の権限は、ホストが `add_options_page` 等で決める)。
 * サニタイズ: Markdown 由来 HTML は `wp_kses_post` (`WordPressKsesHtmlSanitizer`) を通す。`PlainFile` はタグを出力しない。
 
-## エラー・欠落 `{@service_spec:s-h012}`
+## エラー・欠落 `{@service_spec:s-h013}`
 
 * ファイルが存在しない・読めない: タブ本文に短い `<p class="s2j-wp-help-tab-error">` メッセージ。文言は `MessageTranslator::translate()` 経由で `__( $msg, 's2j-wp-help-tab' )` とする (英語 msgid)。**text domain はホストと分離** し、翻訳ファイルはパッケージ直下の [`languages/`](../languages/) (`*.pot` / `*-{locale}.po` / `*-{locale}.mo`) に置く。PHP 警告は出さない。
 * **ロード (ホスト)**: `plugins_loaded` 等で `TextDomain::loadFromDirectory( $pathToVendorPackage . '/languages' )` を呼ぶ (`load_textdomain` で当該 `.mo` を読み込む)。ホストの `load_plugin_textdomain( 'my-plugin', … )` だけでは本ライブラリの msgid は翻訳されない。
@@ -118,12 +125,12 @@ final class My_Plugin_Help_Tabs
 * `get_current_screen()` が null: `register()` は no-op。
 * WordPress 関数が未定義 (CLI / PHPUnit): `__()` 非存在時は msgid をそのまま返す。サニタイザーは `strip_tags` にフォールバックする。
 
-## 依存関係 `{@service_spec:s-h013}`
+## 依存関係 `{@service_spec:s-h014}`
 
 * **実行時**: `php >= 8.3`、**WordPress >= 6.3** (S2J ホストプラグインと同じ下限。`get_current_screen` / `add_help_tab` 等の管理画面 API を利用)、`erusev/parsedown` (内部)。
 * WordPress v6.2以前では未検証。実質的な cap はホストプラグインの `readme.txt` に従う。
 * **開発時**: PHPUnit、PHPStan、PHPCS (PSR-12)。
 
-## 試し込みプラグイン `{@service_spec:s-h014}`
+## 試し込みプラグイン `{@service_spec:s-h015}`
 
 初版の統合検証は [s2j-inquiry-destination](https://github.com/stein2nd/s2j-inquiry-destination) の設定画面。手順、Composer 設定の正本は [examples/inquiry-destination/README.md](../examples/inquiry-destination/README.md) ([specs.md](./specs.md) の「試し込みの正本」)。

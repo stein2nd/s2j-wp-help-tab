@@ -3,5 +3,8 @@ parameters:
     paths:
         - src
         - tests
+    excludePaths:
+        - tests/bootstrap.php
+        - tests/phpunit-wp-stubs.php
     stubFiles:
         - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php

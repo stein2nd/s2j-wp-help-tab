@@ -8,6 +8,7 @@
 
 * **生成と表示の分離**: [Syft (S2J fork)](https://github.com/stein2nd/syft/tree/s2j/gpl-appendix-copyright-marker) → [Feluda](https://github.com/anistark/feluda) (任意) → [S2J OSS Notice](https://github.com/stein2nd/s2j-oss-notice) → [S2J Acknowledgements](https://github.com/stein2nd/s2j-acknowledgements) はホスト CI が実行し、最終成果物 `ACKNOWLEDGEMENTS.md` の表示だけを本ライブラリが担う ([specs.md](./specs.md))。
 * **WordPress 慣習の尊重**: ヘルプタブは `load-{hook_suffix}` で登録する ([specs.md](./specs.md))。
+* **UI と本文の翻訳分離**: タブラベルはホストが `__()` でローカライズする。License / 生成 Acknowledgements は英文・原文維持、About だけ翻訳や日本語前置きを載せうる ([localization_spec.md](./localization_spec.md))。
 * **安全なデフォルト**: Markdown 変換は Parsedown の **`setSafeMode(true)`** でインライン HTML を抑えたうえで、ビルド成果物由来の HTML も **`wp_kses_post`** (`WordPressKsesHtmlSanitizer`) を通す。
 
 ## 非目的 `{@principles:s-h003}`

@@ -11,6 +11,7 @@
 | [concept.md](./concept.md) | **Why** (なぜ存在するか、何をしないか) | 方針の確認 |
 | [overview.md](./overview.md) | **地図** (層と置き場の一覧) | 全体像の把握 |
 | [principles.md](./principles.md) | **How を制約する原則** (設計判断のルール) | 実装・レビュー時 |
+| [localization_spec.md](./localization_spec.md) | **翻訳指針** (タブラベルと本文、About 前置き) | ホスト i18n、謝辞表示の説明 |
 | [architecture.md](./architecture.md) | **構造** (コンポーネントとデータフロー) | コードを触る前 |
 | [service_spec.md](./service_spec.md) | **What / API** (公開仕様の正本) | ホスト統合、API 確認 |
 | [status.md](./status.md) | **進捗** (運用) | 実装・レビュー時 |
@@ -23,6 +24,7 @@
 | 関心 | 正本 |
 | --- | --- |
 | API、挙動 | [service_spec.md](./service_spec.md) |
+| ローカライズ・翻訳指針 | [localization_spec.md](./localization_spec.md) |
 | 構造 | [architecture.md](./architecture.md) |
 | テスト範囲 | [testing_spec.md](./testing_spec.md) |
 | 進捗 | [status.md](./status.md) |
